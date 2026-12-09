@@ -102,6 +102,11 @@ bool devbridge_init(const devbridge_config_t *config);
 void devbridge_shutdown(void);
 
 /**
+ * Display an on-screen toast notification on the PlayStation 5 TV screen.
+ */
+void devbridge_notify_ps5(const char *fmt, ...);
+
+/**
  * Log a message to DevBridge. Non-blocking; writes to an internal ring-buffer.
  */
 void devbridge_log(devbridge_log_level_t level, const char *tag, const char *fmt, ...);

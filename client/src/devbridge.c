@@ -451,6 +451,28 @@ static LONG WINAPI devbridge_windows_vectored_handler(PEXCEPTION_POINTERS pInfo)
 }
 #endif
 
+void devbridge_notify_ps5(const char *fmt, ...) {
+    char buf[512];
+    va_list args;
+    va_start(args, fmt);
+    vsnprintf(buf, sizeof(buf) - 1, fmt, args);
+    va_end(args);
+
+#if defined(DEVBRIDGE_POSIX)
+    /* Write to /dev/klog for serial/klog monitors */
+    int kfd = open("/dev/klog", O_WRONLY);
+    if (kfd >= 0) {
+        write(kfd, "[DevBridge] ", 12);
+        write(kfd, buf, strlen(buf));
+        write(kfd, "\n", 1);
+        close(kfd);
+    }
+
+    /* PS5 userspace notification syscall (Syscall 618 on Prospero/FreeBSD) */
+    syscall(618, 0, buf, strlen(buf), 0);
+#endif
+}
+
 void devbridge_trigger_test_crash(void) {
     volatile int *null_ptr = (volatile int *)NULL;
     *null_ptr = 42;

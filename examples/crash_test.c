@@ -31,7 +31,7 @@ void game_subsystem_tick(void) {
 }
 
 int main(int argc, char **argv) {
-    const char *host_ip = "127.0.0.1";
+    const char *host_ip = "192.168.12.212";
     uint16_t port = 9100;
 
     if (argc > 1) {
@@ -39,6 +39,7 @@ int main(int argc, char **argv) {
     }
 
     printf("[Test App] Connecting to DevBridge at %s:%u...\n", host_ip, port);
+    devbridge_notify_ps5("DevBridge Starting: %s:%u", host_ip, port);
 
     devbridge_config_t config = {
         .host_ip = host_ip,

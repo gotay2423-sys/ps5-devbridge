@@ -19,7 +19,7 @@ def main():
     run_parser = subparsers.add_parser("run", help="Deploy an ELF binary to PS5 and attach listener")
     run_parser.add_argument("elf", help="Path to unstripped ELF binary")
     run_parser.add_argument("--ps5-ip", required=True, help="IP address of PlayStation 5")
-    run_parser.add_argument("--loader-port", type=int, default=9020, help="ELF loader port on PS5 (default: 9020)")
+    run_parser.add_argument("--loader-port", type=int, default=9021, help="ELF loader port on PS5 (default: 9021)")
     run_parser.add_argument("--port", type=int, default=9100, help="DevBridge listening port (default: 9100)")
     run_parser.add_argument("--host", default="0.0.0.0", help="Host interface to bind to (default: 0.0.0.0)")
 
